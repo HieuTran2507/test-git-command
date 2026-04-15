@@ -38,13 +38,13 @@ public class Main {
                     manager.createOrder(sc);
                     break;
                 case 4:
-                    System.out.println("4. Xem danh sách đơn hàng");
+                    manager.viewAllOrder();
                     break;
                 case 5:
-                    System.out.println("5. Tính tổng tiền đơn hàng");
+                    manager.viewTotalByOrderID(sc);
                     break;
                 case 6:
-                    System.out.println("6. Xóa đơn hàng");
+                    manager.deleteOrder(sc);
                     break;
                 case 7:
                     System.exit(0);
@@ -54,3 +54,9 @@ public class Main {
         }
     }
 }
+
+// memo
+// 1. tạo package menus riêng rồi gọi trong main
+// 2. đóng mở connection trong service, DAO chỉ thực hiện sql
+// 3. throws SQL exception
+// 4. 

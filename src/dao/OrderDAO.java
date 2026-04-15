@@ -24,4 +24,20 @@ public class OrderDAO {
         }
         return orderID;
     }
+
+    public static Boolean delete(int orderID){
+        Connection conn  = ConnectionDB.openConnection();
+        String sql = "delete from orders where id = ?;";
+        try {
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1,orderID);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            ConnectionDB.closeConnection(conn);
+        }
+        return false;
+    }
 }
